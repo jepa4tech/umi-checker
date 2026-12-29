@@ -1,0 +1,34 @@
+Check whether my UMI gripper calibration videos are good enough to use.
+
+The checker is the folder umi-calibration-check (it contains check.py). If you cannot find it, ask me where I unzipped it.
+My videos are in this folder: <PUT THE FOLDER WITH YOUR VIDEOS HERE>
+
+Do this:
+1. Make sure I have the original GoPro files from the SD card. Their names look like GX010922.MP4. The .LRV and .THM files are only previews. A video exported from the phone app or edited cannot be checked.
+2. The checker needs a tool called uv. Run "uv --version". If it is missing, ask me before installing it from https://docs.astral.sh/uv/ . uv downloads everything else by itself the first time. A Mac needs macOS 14 or newer.
+3. Inside the umi-calibration-check folder, run: uv run check.py "<my videos folder>"
+   It takes about 2 to 10 minutes, depending on the computer. Allow at least 20 minutes and do not stop it early. It only reads the videos.
+   Exit code 1 means that something did not pass. It does not mean that the program crashed.
+4. Read report.md in the new results folder, and look at the JPG picture of each video.
+
+Then tell me, in the language I write to you in:
+- First line: can we use these videos, yes or no.
+- One row per video: file name, board or blocks, PASS or FAIL, and the reason in simple words.
+- What to film again and exactly what to change. If only one video failed, say that only that one must be filmed again.
+- Any NOTE in the report. A NOTE is advice. It does not make a video fail.
+
+Rules:
+- The checker decides. Never call a video good because it looks good, and never change check.py, the checker folder or any limit to make a video pass.
+- COULD NOT CHECK is not a pass. Show me the error message.
+- Do not edit, convert, rename, move or upload my videos.
+- One camera needs two passing videos: one of the board and one of the blocks. The report says which one is missing.
+
+How to explain the problems:
+- Stabilization is ON: set HyperSmooth to Off. The video cannot be repaired. Film again.
+- Wrong size, frame rate or lens: for HERO11 and HERO13 set 8:7, 4K, 60 fps, Wide lens, zoom 1.0x.
+- The board does not cover the picture (left, right, top, bottom or edge): that part of the picture never showed enough of the board. In the JPG, the white area on the right shows where the board was seen, and the empty part is what is missing. Move the camera so that the board reaches that side and the corners. guide/2026-12-29-UMI-board-guide-EN.pdf shows the 9 positions.
+- Tilt the board further: tilt the camera or the board in every direction at each position. Do not only look straight at it.
+- The held-out error is too high: the board is bent, printed at the wrong proportions, or the picture is blurred. Glue the board to something flat, add light and move slowly.
+- Finger tags not in view: clean the two tags on the gripper fingers and keep hands away from them.
+- Blocks not held long enough: close the gripper on each block (10, 20, 40, 60, 80 mm) and hold still for 3 seconds. Also hold it fully closed, with nothing in it, for 3 seconds.
+- If the camera was taken off the gripper after filming, both videos must be filmed again. The checker cannot see this, so ask me.

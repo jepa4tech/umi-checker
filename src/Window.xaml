@@ -1,0 +1,70 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="UMI Calibration Checker" Width="1120" Height="780" MinWidth="820" MinHeight="560"
+        WindowStartupLocation="CenterScreen" Background="#F5F6F8" FontFamily="Segoe UI" FontSize="14" Foreground="#1F2933" AllowDrop="True">
+  <Window.Resources>
+    <Style TargetType="Button">
+      <Setter Property="Padding" Value="16,8"/><Setter Property="Background" Value="White"/><Setter Property="Foreground" Value="#1F2933"/>
+      <Setter Property="BorderBrush" Value="#C3CAD3"/><Setter Property="BorderThickness" Value="1"/><Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+        <Border x:Name="b" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+          <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+        <ControlTemplate.Triggers>
+          <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Opacity" Value="0.85"/></Trigger>
+          <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="#0B3D91"/><Setter TargetName="b" Property="BorderThickness" Value="2"/></Trigger>
+          <Trigger Property="IsEnabled" Value="False"><Setter TargetName="b" Property="Opacity" Value="0.4"/></Trigger>
+        </ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style x:Key="Primary" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+      <Setter Property="Background" Value="#1D5FD1"/><Setter Property="Foreground" Value="White"/><Setter Property="BorderBrush" Value="#1D5FD1"/><Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+  </Window.Resources>
+  <Grid>
+    <Grid.ColumnDefinitions><ColumnDefinition Width="250"/><ColumnDefinition/></Grid.ColumnDefinitions>
+    <Border Background="White" BorderBrush="#DDE1E7" BorderThickness="0,0,1,0">
+      <DockPanel Margin="16">
+        <TextBlock DockPanel.Dock="Top" Text="UMI Checker" FontSize="20" FontWeight="SemiBold" Margin="0,2,0,16"/>
+        <Button x:Name="NewButton" DockPanel.Dock="Top" Style="{StaticResource Primary}" Content="New check"/>
+        <StackPanel DockPanel.Dock="Bottom" Margin="0,12,0,0">
+          <Button x:Name="GuideButton" Content="Filming guide" Margin="0,0,0,8"/>
+          <Button x:Name="GuideZhButton" Content="拍摄指南 (中文)" Margin="0,0,0,8"/>
+          <Button x:Name="BoardButton" Content="Board to print (A4)"/>
+        </StackPanel>
+        <TextBlock DockPanel.Dock="Top" Text="Past checks" Foreground="#5B6675" Margin="2,20,0,6"/>
+        <ListBox x:Name="History" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled" HorizontalContentAlignment="Stretch"/>
+      </DockPanel>
+    </Border>
+    <Grid Grid.Column="1">
+      <DockPanel x:Name="NewPage" Margin="28">
+        <TextBlock DockPanel.Dock="Top" Text="Check calibration videos" FontSize="24" FontWeight="SemiBold"/>
+        <TextBlock DockPanel.Dock="Top" TextWrapping="Wrap" Foreground="#5B6675" Margin="0,6,0,16"
+          Text="Each camera needs two videos: one of the board and one of the blocks. Use the original GX….MP4 files from the SD card. They are only read, never changed."/>
+        <Grid DockPanel.Dock="Top" Height="170">
+          <Rectangle x:Name="DropFrame" RadiusX="10" RadiusY="10" Stroke="#8FA3BF" StrokeThickness="2" StrokeDashArray="5 4" Fill="White"/>
+          <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+            <TextBlock Text="Drop videos or a folder here" FontSize="18" HorizontalAlignment="Center" Margin="0,0,0,14"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+              <Button x:Name="FilesButton" Content="Choose videos" Margin="0,0,10,0"/><Button x:Name="FolderButton" Content="Choose folder"/>
+            </StackPanel>
+          </StackPanel>
+        </Grid>
+        <DockPanel DockPanel.Dock="Bottom" Margin="0,16,0,0">
+          <Button x:Name="StartButton" DockPanel.Dock="Right" Style="{StaticResource Primary}" Content="Start check" FontSize="16" Padding="26,11"/>
+          <Button x:Name="ClearButton" DockPanel.Dock="Right" Content="Clear" Margin="0,0,10,0"/>
+          <TextBlock x:Name="Message" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,16,0" Foreground="#8A4B00"/>
+        </DockPanel>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,16,0,0"><StackPanel x:Name="Chosen"/></ScrollViewer>
+      </DockPanel>
+      <DockPanel x:Name="RunPage" Margin="28" Visibility="Collapsed">
+        <TextBlock x:Name="RunTitle" DockPanel.Dock="Top" FontSize="24" FontWeight="SemiBold"/>
+        <TextBlock x:Name="RunInfo" DockPanel.Dock="Top" TextWrapping="Wrap" Foreground="#5B6675" Margin="0,6,0,16"/>
+        <ProgressBar x:Name="RunBar" DockPanel.Dock="Top" Height="8" IsIndeterminate="True"/>
+        <DockPanel DockPanel.Dock="Bottom" Margin="0,16,0,0">
+          <Button x:Name="StopButton" DockPanel.Dock="Right" Content="Stop"/>
+          <TextBlock x:Name="RunStatus" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Foreground="#5B6675" Margin="0,0,16,0"/>
+        </DockPanel>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,16,0,0"><StackPanel x:Name="RunRows"/></ScrollViewer>
+      </DockPanel>
+      <ScrollViewer x:Name="ResultPage" VerticalScrollBarVisibility="Auto" Visibility="Collapsed"><StackPanel x:Name="Result" Margin="28"/></ScrollViewer>
+    </Grid>
+  </Grid>
+</Window>
